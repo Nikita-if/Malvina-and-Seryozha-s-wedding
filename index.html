@@ -2,62 +2,239 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мальвина и Серёжа | Приглашение на свадьбу</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Мальвина & Серёжа | Приглашение на свадьбу</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Georgia, serif;
-            background: linear-gradient(135deg, #fef9f0 0%, #e9dfd0 100%);
+            font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+            background: #e8ddcf;  /* фон как у старой бумаги */
+            background-image: radial-gradient(circle at 25% 40%, rgba(210, 180, 140, 0.1) 2%, transparent 2.5%);
+            background-size: 40px 40px;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px;
         }
-        .card {
-            max-width: 500px;
-            background: white;
-            border-radius: 48px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+
+        /* основная карточка — как конверт/рамка */
+        .invitation {
+            max-width: 680px;
+            width: 100%;
+            background: #fffef7;
+            border: 1px solid #e2d5c0;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            padding: 40px 32px 56px;
+        }
+
+        /* декоративная рамка внутри */
+        .invitation::before {
+            content: "";
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            border: 1px solid #e2cfb0;
+            pointer-events: none;
+        }
+
+        /* имена крупно */
+        .names {
+            text-align: center;
+            font-size: 52px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: #5a3e2b;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-family: 'Georgia', serif;
+        }
+
+        .invite-line {
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #b2916e;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            border-top: 1px solid #e6d9c8;
+            border-bottom: 1px solid #e6d9c8;
+            display: inline-block;
+            width: auto;
+            padding: 8px 24px;
+            background: #fefaf4;
+        }
+
+        .invite-text {
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.55;
+            color: #4a3b2c;
+            max-width: 480px;
+            margin: 28px auto;
+            font-style: normal;
+        }
+
+        .date {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #8f6a43;
+            margin: 36px 0 28px;
+            font-family: 'Georgia', serif;
+        }
+
+        .details {
+            background: #fdf9f2;
+            padding: 24px 28px;
+            margin: 24px 0 16px;
+            border-left: 4px solid #dbb47a;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #4f3f2e;
+        }
+
+        .detail-row .emoji {
+            font-size: 22px;
+            min-width: 36px;
             text-align: center;
         }
-        .hero {
-            height: 200px;
-            background: linear-gradient(135deg, #c9ab7b, #8b6b4d);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+
+        .detail-row strong {
+            font-weight: 600;
+            color: #7b5a3b;
         }
-        .hero span { font-size: 70px; }
-        .content { padding: 32px 24px; }
-        h1 { font-size: 28px; color: #3f2e1e; margin-bottom: 8px; }
-        .date { font-size: 36px; font-weight: 600; color: #9b7b5c; margin: 20px 0; letter-spacing: 2px; }
-        .info { margin: 20px 0; color: #5c4b3a; line-height: 1.6; }
-        .btn { display: inline-block; background: #8b6b4d; color: white; padding: 12px 32px; border-radius: 40px; text-decoration: none; font-weight: 500; margin-top: 16px; transition: background 0.2s; }
-        .btn:hover { background: #6d523a; }
-        footer { margin-top: 24px; font-size: 12px; color: #aa9a86; }
-        a { color: #8b6b4d; }
+
+        .rsvp-button {
+            display: flex;
+            justify-content: center;
+            margin: 38px 0 28px;
+        }
+
+        .btn {
+            background: #fff;
+            border: 1px solid #c5ad8a;
+            padding: 12px 40px;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #7b5a3b;
+            text-decoration: none;
+            font-family: 'Georgia', serif;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e6d7c2;
+            border-color: #b2916e;
+            color: #4a3420;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 12px;
+            color: #b9a27f;
+            margin-top: 30px;
+            border-top: 1px dashed #e2d0b6;
+            padding-top: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-note a {
+            color: #8f6a43;
+            text-decoration: none;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* подпись родителей */
+        .parents-sign {
+            text-align: center;
+            font-size: 12px;
+            color: #ae8f6b;
+            margin-top: 28px;
+            font-style: italic;
+        }
+
+        @media (max-width: 550px) {
+            .invitation {
+                padding: 28px 20px 40px;
+            }
+            .names {
+                font-size: 38px;
+            }
+            .date {
+                font-size: 32px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="hero"><span>💍❤️</span></div>
-        <div class="content">
-            <h1>Мальвина & Серёжа</h1>
-            <p style="color:#aa9a86;">приглашают вас на свадьбу</p>
-            <div class="date">15.08.2026</div>
-            <div class="info">
-                🕔 16:00 — Сбор гостей<br>
-                🌳 Ресторан «Сосновый бор»<br>
-                📍 Москва, Ленинградское ш., 142
-            </div>
-            <a href="#" class="btn">Подтвердить участие</a>
-            <footer>
-                По всем вопросам: <a href="tel:+79991234567">+7 (999) 123-45-67</a>
-            </footer>
+<div class="invitation">
+    <div class="names">
+        Мальвина & Серёжа
+    </div>
+
+    <div style="text-align: center;">
+        <div class="invite-line">приглашают вас на свадьбу</div>
+    </div>
+
+    <div class="invite-text">
+        «Самое важное — быть рядом с теми, кто делает жизнь особенной.<br>
+        Ждём вас в этот тёплый день, чтобы разделить радость и создать новую семейную историю.»
+    </div>
+
+    <div class="date">
+        15.08.2026
+    </div>
+
+    <div class="details">
+        <div class="detail-row">
+            <div class="emoji">🕔</div>
+            <div>Сбор гостей в <strong>16:00</strong><br>Торжественная церемония в <strong>16:30</strong></div>
+        </div>
+        <div class="detail-row">
+            <div class="emoji">🌳</div>
+            <div><strong>Ресторан «Сосновый бор»</strong><br>Москва, Ленинградское шоссе, 142</div>
+        </div>
+        <div class="detail-row">
+            <div class="emoji">🎩</div>
+            <div><strong>Дресс-код:</strong> Casual elegant<br>Приветствуются пастельные тона и цветочные аксессуары</div>
         </div>
     </div>
+
+    <div class="rsvp-button">
+        <a href="#" class="btn">Подтвердить участие</a>
+    </div>
+
+    <div class="parents-sign">
+        С искренней благодарностью, родители жениха и невесты
+    </div>
+
+    <div class="footer-note">
+        По всем вопросам: <a href="tel:+79991234567">+7 (999) 123-45-67</a><br>
+        <a href="#">Как добраться</a> &nbsp;|&nbsp;
+        <a href="#">Идеи подарков</a>
+    </div>
+</div>
 </body>
 </html>
